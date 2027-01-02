@@ -1,42 +1,18 @@
-{
-  "id": "/",
-  "name": "WEXK",
+﻿{
+  "name": "WEXK — النظام التشغيلي للعمل الواقعي",
   "short_name": "WEXK",
-  "description": "Build. Collaborate. Grow.",
+  "description": "منصة الإنجاز والعمل الواقعي وربط العقول السورية في الداخل والمغترب",
   "start_url": "/",
-  "scope": "/",
   "display": "standalone",
-  "display_override": ["standalone", "minimal-ui"],
-  "orientation": "portrait-primary",
-  "background_color": "#0A0A0C",
-  "theme_color": "#0A0A0C",
-  "lang": "ar",
-  "dir": "rtl",
-  "categories": ["social", "education", "productivity"],
+  "background_color": "#06080D",
+  "theme_color": "#06080D",
+  "orientation": "portrait",
   "icons": [
     {
-      "src": "/icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
       "src": "/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "/icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
-    },
-    {
-      "src": "/logo.png",
-      "sizes": "1024x1024",
-      "type": "image/png",
-      "purpose": "any"
+      "purpose": "any maskable"
     }
   ]
 }

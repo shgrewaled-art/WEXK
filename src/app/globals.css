@@ -1,131 +1,136 @@
 @import "tailwindcss";
 
 :root {
-  --bg-page: #000000;
-  --bg-card: #0d0d0f;
-  --bg-input: #141416;
-  --border-card: rgba(255, 255, 255, 0.1);
-  --text-main: #ffffff;
-  --text-sub: #a1a1aa;
-  --btn-contrast-bg: #ffffff;
-  --btn-contrast-text: #000000;
-  --glass-top: rgba(0, 0, 0, 0.78);
-  --glass-dock: rgba(13, 13, 15, 0.88);
-  --mint-bg: rgba(16, 185, 129, 0.14);
-  --mint-text: #34d399;
-}
-
-.theme-light {
-  --bg-page: #f8fafc;
-  --bg-card: #ffffff;
-  --bg-input: #f1f5f9;
-  --border-card: #e2e8f0;
-  --text-main: #0f172a;
-  --text-sub: #475569;
-  --btn-contrast-bg: #09090b;
-  --btn-contrast-text: #ffffff;
-  --glass-top: rgba(248, 250, 252, 0.85);
-  --glass-dock: rgba(255, 255, 255, 0.88);
-  --mint-bg: #dcfce7;
-  --mint-text: #15803d;
+  --bg-obsidian: #06080D;
+  --surface-glass: rgba(16, 20, 30, 0.78);
+  --surface-elevated: rgba(24, 30, 44, 0.88);
+  --border-hairline: rgba(255, 255, 255, 0.09);
+  --accent-electric: #0070F3;
+  --accent-emerald: #10B981;
+  --accent-gold: #F59E0B;
 }
 
 * {
-  font-family: var(--font-arabic), 'IBM Plex Sans Arabic', sans-serif !important;
-}
-
-.font-mono {
-  font-family: var(--font-mono), monospace !important;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
-  background-color: var(--bg-page);
-  color: var(--text-main);
-  line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
+  background-color: var(--bg-obsidian);
+  color: #F4F4F5;
+  overflow-x: hidden;
+  background-image:
+    radial-gradient(circle at 50% -10%, rgba(0, 112, 243, 0.14), transparent 55%),
+    radial-gradient(circle at 85% 90%, rgba(16, 185, 129, 0.08), transparent 45%);
 }
 
 .app-shell {
-  background-color: var(--bg-page);
-  color: var(--text-main);
+  background-color: var(--bg-obsidian);
+  color: #F4F4F5;
 }
 
 .wexk-surface {
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-card);
-  color: var(--text-main);
+  background: var(--surface-glass);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--border-hairline);
 }
 
 .wexk-input {
-  background-color: var(--bg-input);
-  border: 1px solid var(--border-card);
-  color: var(--text-main);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  color: #F4F4F5;
 }
 
 .wexk-muted {
-  color: var(--text-sub);
+  color: #94A3B8;
 }
 
 .wexk-divider {
-  border-color: var(--border-card);
+  border-color: rgba(255, 255, 255, 0.08);
 }
 
-.mint-badge {
-  background-color: var(--mint-bg);
-  color: var(--mint-text);
-}
-
-/* الزر الأساسي باللون الموحد (#0070F3) */
-.btn-primary,
-.btn-accent,
-.btn-cosmic {
-  background-color: #0070f3;
-  color: #ffffff !important;
+.btn-primary {
+  background: linear-gradient(135deg, #0070F3 0%, #0055CC 100%);
+  color: #FFFFFF;
   font-weight: 700;
   border-radius: 9999px;
-  transition: opacity 0.15s ease, transform 0.12s ease;
+  box-shadow: 0 8px 24px rgba(0, 112, 243, 0.28);
+  transition: transform 0.15s ease, opacity 0.15s ease;
 }
 
-.btn-primary:hover,
-.btn-accent:hover {
-  opacity: 0.92;
+.btn-primary:active {
+  transform: scale(0.97);
 }
 
-/* زر التباين العالي (أبيض في الوضع الداكن، وأسود فحمي #09090B في الوضع الفاتح) */
 .btn-contrast {
-  background-color: var(--btn-contrast-bg);
-  color: var(--btn-contrast-text) !important;
-  font-weight: 700;
+  background: #FFFFFF;
+  color: #06080D;
+  font-weight: 800;
   border-radius: 9999px;
-  transition: opacity 0.15s ease, transform 0.12s ease;
+  transition: transform 0.15s ease;
 }
 
-/* الشريط العلوي والسفلي العائم المتكيف مع الوضع الداكن والفاتح */
-.glass-navbar {
-  background: var(--glass-top);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border-bottom: 1px solid var(--border-card);
+.btn-contrast:active {
+  transform: scale(0.97);
 }
 
+/* الرادار المداري ثلاثي الأبعاد */
+.radar-stage {
+  perspective: 900px;
+}
+
+.radar-plane {
+  transform: rotateX(48deg);
+  transform-style: preserve-3d;
+}
+
+@keyframes radarSpinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes radarSpinReverse {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+@keyframes pulseAura {
+  0%, 100% { transform: scale(1); opacity: 0.55; }
+  50% { transform: scale(1.08); opacity: 0.95; }
+}
+
+.animate-orbit-cw {
+  animation: radarSpinSlow 28s linear infinite;
+}
+
+.animate-orbit-ccw {
+  animation: radarSpinReverse 22s linear infinite;
+}
+
+.animate-breathing-aura {
+  animation: pulseAura 4s ease-in-out infinite;
+}
+
+/* وضع توفير البيانات الخارق (Ultra-Lite Mode) */
+.ultra-lite .animate-orbit-cw,
+.ultra-lite .animate-orbit-ccw,
+.ultra-lite .animate-breathing-aura {
+  animation: none !important;
+}
+
+.ultra-lite .wexk-surface {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background: #10141E !important;
+}
+
+/* الشريط السفلي العائم */
 .floating-dock {
-  background: var(--glass-dock);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid var(--border-card);
+  background: rgba(12, 16, 26, 0.88);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 9999px;
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.18);
-}
-
-@keyframes float3d {
-  0%, 100% {
-    transform: perspective(800px) rotateX(12deg) rotateY(-14deg) translateY(0px);
-  }
-  50% {
-    transform: perspective(800px) rotateX(-10deg) rotateY(16deg) translateY(-14px);
-  }
-}
-
-.animate-float-3d {
-  animation: float3d 9s ease-in-out infinite;
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.65);
 }
